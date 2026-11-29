@@ -34,6 +34,8 @@ for airport in flights:
 def display_visual_flight_paths(flight_graph):
     node_positions = nx.spring_layout(flight_graph)
     nx.draw(flight_graph, pos = node_positions, edge_color = "blue", width = 1, with_labels = True, arrows = True)
+    edge_labels = nx.get_edge_attributes(flight_graph, 'weight')
+    nx.draw_networkx_edge_labels(flight_graph, node_positions, edge_labels)
     plt.show()
 
 '''Displays all the available flights from each airport and the distance to travel'''
@@ -67,7 +69,7 @@ def dijkstra(start, end):
         current_node = None
         smallest_distance = float('inf')
 
-        #goes through all airports to find the closest unvisited airport
+        #goes through all airports to find the closest unvisited airport with the smallest distance
         for node in flights:
             if node not in visited and distances[node] < smallest_distance:
                 smallest_distance = distances[node]
@@ -81,7 +83,7 @@ def dijkstra(start, end):
 
         visited.add(current_node)
 
-        #Finds all the outgoing flights from the current airport
+        #Finds all the outgoing flights from the current airport and updates values accordingly
         for neighbor, distance in flights[current_node].items():
             if neighbor not in visited:
                 new_distance = distances[current_node] + distance
@@ -171,7 +173,7 @@ def main():
         try:
             choice = int(input("Enter your choice: "))
         except ValueError:
-            print("Invalid input. Please enter a number between 1 and 6.")
+            print("Invalid input. Please enter a number between 1 and 6.\n")
             continue
 
         if (choice == 1):
