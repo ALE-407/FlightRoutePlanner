@@ -32,7 +32,7 @@ for airport in flights:
 
 '''Displays the visual representation of the flight graph'''
 def display_visual_flight_paths(flight_graph):
-    node_positions = nx.spring_layout(flight_graph)
+    node_positions = nx.spring_layout(flight_graph, k = 1.5)
     nx.draw(flight_graph, pos = node_positions, edge_color = "blue", width = 1, with_labels = True, arrows = True)
     edge_labels = nx.get_edge_attributes(flight_graph, 'weight')
     nx.draw_networkx_edge_labels(flight_graph, node_positions, edge_labels)
